@@ -1,0 +1,10 @@
+{
+  "name": "UdyamSetu",
+  "description": "Premium AI-powered Gov-Tech platform empowering entrepreneurs to discover government schemes, evaluate rule-based eligibility, bridge criteria gaps, calculate finances, detect scams, and locate support centers.",
+  "requestFramePermissions": [
+    "geolocation",
+    "microphone"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    background-color: #FAF9F6;
+    color: #1E241C;
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Subtle Grid Background for Gov-Fintech Aesthetic */
+.bg-gov-pattern {
+  background-color: #FAF9F6;
+  background-image: radial-gradient(#D5D3CB 0.75px, transparent 0.75px);
+  background-size: 24px 24px;
+}
+
+.bg-gov-pattern-dark {
+  background-color: #1A1F18;
+  background-image: radial-gradient(#2F392B 0.75px, transparent 0.75px);
+  background-size: 20px 20px;
+}
+
+/* Custom Clean Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F0EEE6;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4C0B5;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #96938A;
+}
+
+/* Card Depth & Micro-Elevation Classes */
+.gov-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E0D8;
+  box-shadow: 0 1px 3px 0 rgba(30, 36, 28, 0.04), 0 1px 2px -1px rgba(30, 36, 28, 0.04);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gov-card-hover:hover {
+  border-color: #C2BFB4;
+  box-shadow: 0 4px 12px 0 rgba(30, 36, 28, 0.07), 0 2px 4px -2px rgba(30, 36, 28, 0.04);
+  transform: translateY(-1px);
+}
+
+/* Natural & Gov Tones custom utility helpers */
+.bg-natural-bg { background-color: #FAF9F6; }
+.bg-natural-dark { background-color: #1F261C; }
+.bg-natural-dark-muted { background-color: #2F392B; }
+.bg-natural-green { background-color: #2D6A4F; }
+.hover\:bg-natural-green-hover:hover { background-color: #1B4332; }
+.bg-natural-green-light { background-color: #E8F5E9; }
+.text-natural-green { color: #2D6A4F; }
+.border-natural-green { border-color: #2D6A4F; }
+
+.bg-natural-amber { background-color: #D97706; }
+.text-natural-amber { color: #D97706; }
+.border-natural-amber { border-color: #D97706; }
+.bg-natural-amber-light { background-color: #FEF3C7; }
+
+.bg-natural-warm { background-color: #F3F1EB; }
+.bg-natural-subtle { background-color: #F8F7F3; }
+
+.border-natural { border-color: #E2E0D8; }
+.border-natural-subtle { border-color: #EFECE6; }
+.border-natural-dark { border-color: #CCC8BE; }
+
+.text-natural-heading { color: #1A1F18; }
+.text-natural-body { color: #4A4E46; }
+.text-natural-muted { color: #787D74; }
+
+/* Pulse Glow & Shimmer */
+@keyframes subtle-shimmer {
+  0% { opacity: 0.85; }
+  50% { opacity: 1; }
+  100% { opacity: 0.85; }
+}
+
+.animate-subtle-shimmer {
+  animation: subtle-shimmer 3s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   HIGH-CONTRAST ACCESSIBILITY ENGINE (WCAG AAA Compliance for Low Vision)
+   ========================================================================== */
+.high-contrast,
+[data-contrast="high"] {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #000000 !important;
+}
+
+/* Stark Background & Container Outlines */
+.high-contrast body,
+.high-contrast .bg-gov-pattern {
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  color: #000000 !important;
+}
+
+/* Universal Text Contrast Boost */
+.high-contrast p,
+.high-contrast span,
+.high-contrast div,
+.high-contrast label,
+.high-contrast li {
+  text-shadow: none !important;
+}
+
+.high-contrast h1,
+.high-contrast h2,
+.high-contrast h3,
+.high-contrast h4,
+.high-contrast h5,
+.high-contrast h6 {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+/* Eliminate low-contrast muted grays */
+.high-contrast .text-[#5A6255],
+.high-contrast .text-[#757A70],
+.high-contrast .text-[#8C827A],
+.high-contrast .text-[#5C6157],
+.high-contrast .text-[#858A80],
+.high-contrast .text-[#787D74],
+.high-contrast .text-[#4A4E46],
+.high-contrast .text-[#8D8B82],
+.high-contrast .text-[#A7A59B],
+.high-contrast .text-gray-500,
+.high-contrast .text-gray-600,
+.high-contrast .text-slate-500,
+.high-contrast .text-slate-600 {
+  color: #111111 !important;
+  font-weight: 600 !important;
+}
+
+/* Card Outlines & Solid Borders */
+.high-contrast .gov-card,
+.high-contrast .bg-white,
+.high-contrast .bg-\[\#FAF9F5\],
+.high-contrast .bg-\[\#FAF9F6\],
+.high-contrast .bg-\[\#F8F7F3\],
+.high-contrast .bg-\[\#F3F1EB\] {
+  border: 2px solid #000000 !important;
+  box-shadow: none !important;
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+/* Dark Mode Elements in High Contrast (Pure Black with Crisp White/Yellow) */
+.high-contrast header,
+.high-contrast footer,
+.high-contrast .bg-\[\#192118\],
+.high-contrast .bg-\[\#121811\],
+.high-contrast .bg-\[\#141B13\],
+.high-contrast .bg-\[\#1F261C\],
+.high-contrast .bg-\[\#2D332A\],
+.high-contrast .bg-\[\#1A1F18\] {
+  background-color: #000000 !important;
+  border-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+.high-contrast header p,
+.high-contrast header span,
+.high-contrast footer p,
+.high-contrast footer span,
+.high-contrast .bg-\[\#141B13\] p,
+.high-contrast .bg-\[\#141B13\] span,
+.high-contrast .bg-\[\#192118\] span,
+.high-contrast .bg-\[\#121811\] span {
+  color: #FFFFFF !important;
+}
+
+/* High Visibility Focus Outlines */
+.high-contrast *:focus-visible {
+  outline: 3px solid #000000 !important;
+  outline-offset: 3px !important;
+}
+
+.high-contrast header *:focus-visible,
+.high-contrast footer *:focus-visible,
+.high-contrast .bg-black *:focus-visible {
+  outline: 3px solid #FFFF00 !important;
+  outline-offset: 3px !important;
+}
+
+/* Interactive Controls & Buttons */
+.high-contrast button,
+.high-contrast a,
+.high-contrast input,
+.high-contrast select,
+.high-contrast textarea {
+  border-width: 2px !important;
+  font-weight: 700 !important;
+}
+
+.high-contrast input,
+.high-contrast select,
+.high-contrast textarea {
+  border-color: #000000 !important;
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+.high-contrast a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+
+/* Green & Scheme Success Highlights */
+.high-contrast .bg-\[\#2D6A4F\],
+.high-contrast .bg-\[\#2D5A27\],
+.high-contrast .bg-\[\#1B4332\],
+.high-contrast .bg-\[\#23471F\] {
+  background-color: #005A32 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+}
+
+.high-contrast .bg-\[\#E8F5E9\] {
+  background-color: #E8F5E9 !important;
+  border: 2px solid #005A32 !important;
+  color: #005A32 !important;
+}
+
+.high-contrast .text-\[\#2D6A4F\],
+.high-contrast .text-\[\#2D5A27\] {
+  color: #005A32 !important;
+  font-weight: 800 !important;
+}
+
+/* Warning & Amber Badges */
+.high-contrast .bg-\[\#FEF3C7\],
+.high-contrast .bg-\[\#FFF8E7\] {
+  background-color: #FFF3CD !important;
+  border: 2px solid #8A4500 !important;
+  color: #663300 !important;
+}
+
+.high-contrast .text-\[\#D97706\],
+.high-contrast .text-\[\#B8860B\] {
+  color: #663300 !important;
+  font-weight: 800 !important;
+}
+
+/* Danger & Alert Highlights */
+.high-contrast .bg-\[\#FFF5F5\],
+.high-contrast .bg-red-50 {
+  background-color: #FFEEEE !important;
+  border: 2px solid #B00020 !important;
+  color: #900000 !important;
+}
+
+.high-contrast .text-\[\#C84B31\],
+.high-contrast .text-red-600 {
+  color: #900000 !important;
+  font-weight: 800 !important;
+}
+
+/* High Contrast Navigation Bar Active Tab */
+.high-contrast nav {
+  background-color: #FFFFFF !important;
+  border-bottom: 2px solid #000000 !important;
+}
+
+.high-contrast nav button {
+  border: 2px solid #000000 !important;
+}
+
+.high-contrast nav button.bg-\[\#1F261C\] {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+}
+
+/* Scrollbars in High Contrast */
+.high-contrast ::-webkit-scrollbar-track {
+  background: #FFFFFF !important;
+  border: 1px solid #000000 !important;
+}
+
+.high-contrast ::-webkit-scrollbar-thumb {
+  background: #000000 !important;
+  border: 1px solid #FFFFFF !important;
+}
+
+
